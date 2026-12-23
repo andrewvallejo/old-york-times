@@ -1,5 +1,5 @@
 export const getNews = async (section) => {
-  return await fetch(`/.netlify/functions/news?section=${encodeURIComponent(section)}`)
+  return await fetch(`/api/news?section=${encodeURIComponent(section)}`)
     .then(response => {
       if (!response.ok) throw new Error(`Request failed with status ${response.status}`)
       return response.json()

@@ -25,7 +25,8 @@ export default async (request) => {
     return Response.json(await upstream.json(), {
       headers: {
         'Cache-Control': 'public, max-age=0, must-revalidate',
-        'Netlify-CDN-Cache-Control': 'public, durable, max-age=300',
+        // Two hours, so that 25 sections stay under the 500 requests a day a key gets
+        'Netlify-CDN-Cache-Control': 'public, durable, max-age=7200',
         'Netlify-Vary': 'query=section'
       }
     })
@@ -33,4 +34,11 @@ export default async (request) => {
     // The thrown error can carry the request URL, and the URL carries the key
     return fail(502, 'News is unavailable')
   }
+}
+
+// GET only, because other requests skip the cache. The limit is 30 a minute for each visitor.
+export const config = {
+  path: '/api/news',
+  method: 'GET',
+  rateLimit: { windowLimit: 30, windowSize: 60, aggregateBy: ['ip', 'domain'] }
 }
