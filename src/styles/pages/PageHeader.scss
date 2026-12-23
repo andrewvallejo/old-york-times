@@ -32,8 +32,8 @@
 .masthead {
 	.slogan {
 		@include flex(column, center, center, wrap);
-		@include mediaQueries("navbar-today");
 		display: flex;
+		@include mediaQueries("navbar-today");
 	}
 	.title {
 		text-align: center;

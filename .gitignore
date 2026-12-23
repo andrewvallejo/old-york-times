@@ -11,6 +11,9 @@
 # production
 /build
 
+# netlify dev
+.netlify
+
 # misc
 .DS_Store
 .env

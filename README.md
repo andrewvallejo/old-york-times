@@ -26,18 +26,27 @@
 
 ## Installation
 
-```szh 
+You need Node 22 (22.12 or newer), [yarn](https://classic.yarnpkg.com) and your own [New York Times API key](https://developer.nytimes.com) with the Top Stories API turned on.
+
+```sh
 git clone git@github.com:andrewvallejo/old-york-times.git oyt
 cd oyt
-yarn 
-yarn start
+yarn
 ```
-```szh 
-git clone git@github.com:andrewvallejo/old-york-times.git oyt
-cd oyt
-npm i  
-npm start
+
+The key is only read by the Netlify Function in `netlify/functions/news.js`, so it never reaches the browser. It's called `NYT_API_KEY`:
+
+- On Netlify, add it as an environment variable for the site.
+- On your machine, put `NYT_API_KEY=your-key` in a `.env` file at the root of the project. Git ignores it.
+
+Then run the site and the function together with the [Netlify CLI](https://docs.netlify.com/cli/get-started/):
+
+```sh
+npm i -g netlify-cli
+netlify dev
 ```
+
+`yarn start` runs the page alone, without the function, so no stories load.
 
 ## RoadMap
 
