@@ -15,12 +15,12 @@ export const Article = ({ content }) => {
 	}
 
 	const newsShape = (id) => {
-		const url = content.images[0].url
+		const url = content.images?.[0]?.url
 		id = parseInt(id.toString().split('').pop())
 
 		switch (id) {
 			case 0: case 3: case 6: case 9:
-				image = <img  className='image' src={url} alt='Article'/>
+				image = url && <img  className='image' src={url} alt='Article'/>
 
 			return 'longways'
 			case 1: case 4: case 7: case 8:
