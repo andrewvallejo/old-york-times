@@ -18,7 +18,7 @@ export const NewsFilter = () => {
 					<option value='home'>All</option>
 					<option value='arts'>Arts</option>
 					<option value='automobiles'>Automobiles</option>
-					<option value='books'>Books</option>
+					<option value='books/review'>Books</option>
 					<option value='fashion'>Fashion</option>
 					<option value='food'>Food</option>
 					<option value='health'>Health</option>
@@ -31,7 +31,7 @@ export const NewsFilter = () => {
 					<option value='politics'>Politics</option>
 					<option value='realestate'>Real Estate</option>
 					<option value='science'>Science</option>
-					<option value='sport'>Sport</option>
+					<option value='sports'>Sport</option>
 					<option value='sundayreview'>Sunday Review</option>
 					<option value='technology'>Technology</option>
 					<option value='theater'>Theater</option>

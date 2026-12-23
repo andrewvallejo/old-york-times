@@ -2,9 +2,9 @@
 
 // The same values as the options in src/components/NewsFilter.jsx
 const sections = new Set([
-  'home', 'arts', 'automobiles', 'books', 'fashion', 'food', 'health', 'insider',
+  'home', 'arts', 'automobiles', 'books/review', 'fashion', 'food', 'health', 'insider',
   'magazine', 'movies', 'nyregion', 'obituaries', 'opinion', 'politics', 'realestate',
-  'science', 'sport', 'sundayreview', 'technology', 'theater', 't-magazine', 'travel',
+  'science', 'sports', 'sundayreview', 'technology', 'theater', 't-magazine', 'travel',
   'upshot', 'us', 'world'
 ])
 
