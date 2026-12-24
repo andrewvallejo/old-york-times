@@ -25,7 +25,8 @@ export default async (request) => {
     return Response.json(await upstream.json(), {
       headers: {
         'Cache-Control': 'public, max-age=0, must-revalidate',
-        // Two hours, so that 25 sections stay under the 500 requests a day a key gets
+        // Two hours: roughly 300 requests a day if every section is read, and a key gets 500.
+        // Cache misses and failed requests add to that
         'Netlify-CDN-Cache-Control': 'public, durable, max-age=7200',
         'Netlify-Vary': 'query=section'
       }
@@ -36,7 +37,8 @@ export default async (request) => {
   }
 }
 
-// GET only, because other requests skip the cache. The limit is 30 a minute for each visitor.
+// GET only, because other requests skip the cache. The limit is 30 a minute for each IP address
+// and domain. It slows one visitor down, but it doesn't cap the total for a day.
 export const config = {
   path: '/api/news',
   method: 'GET',
