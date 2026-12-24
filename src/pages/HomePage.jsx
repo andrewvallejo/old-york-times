@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { Article } from "../components/Article";
 import { getNews } from "../utility/apiCalls/apiCalls";
 import { cleanNews } from "../utility/apiCalls/apiCleaner";
@@ -8,12 +8,16 @@ export const HomePage = () => {
 	const { state, dispatch } = useContext(UserContext);
 	const { loaded, section } = state
 	const [failedSection, setFailedSection] = useState(null)
+	const latestRequest = useRef(0)
 
 	const loadNews = async () => {
+		const request = ++latestRequest.current
 		setFailedSection(null)
 		const newsData = await getNews(section)
+		// A slow answer can arrive after the reader picks another section or tries again
+		if (request !== latestRequest.current) return
 		const news = newsData && cleanNews(newsData)
-		news ? dispatch({ state, action: { type: 'SETNEWS', value: news } }) : setFailedSection(section)
+		news ? dispatch({ state, action: { type: 'SETNEWS', value: news, section } }) : setFailedSection(section)
 	}
 
 	useEffect(() => {

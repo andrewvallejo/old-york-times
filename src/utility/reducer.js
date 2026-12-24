@@ -1,7 +1,9 @@
 export const reducer = (state, { action }) => {
-	const { type, value } = action
+	const { type, value, section } = action
 	switch (type) {
 		case 'SETNEWS':
+			// The section can also change while an article is open
+			if (section !== state.section) return state
 			return {
 				...state,
 				news: value,
